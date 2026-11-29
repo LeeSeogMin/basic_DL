@@ -66,6 +66,7 @@
 - API: 서울 열린데이터광장 OA-15493 `bikeList`. sample 키는 5건까지(6건 이상이면 ERROR-335). 인증키는 한 번에 1,000건까지여서 1,000건씩 나눠 받는다. 오류 응답은 json 주소로 불러도 XML로 온다(INFO-100 잘못된 키)
 - 인증키: `streamlit_app/.env`의 `SEOUL_API_KEY=키`를 python-dotenv로 읽는다(`os.getenv`). 없으면 sample 키로 5곳만 받는다. 수강생은 각자 일반 인증키를 발급받아 `.env`에 넣는다. 배포 때는 Community Cloud의 Secrets 칸에 `SEOUL_API_KEY = "키"`를 적으며, 최상위 키가 환경변수로 설정되므로 같은 코드가 동작한다. `.env`는 최상위와 `streamlit_app/` 두 `.gitignore`에 걸린다
 - 그림 13.7(`results/streamlit_screen.png`)은 실습 코드가 만들지 않는다. 로컬에서 `streamlit run app.py`(streamlit 1.67.0, `.env`의 인증키)를 띄우고 "합정역"을 검색한 화면을 Playwright로 저장했다
+- 배포 방식: 수강생은 강의 저장소에 관리자 권한이 없어 그 저장소에서 배포할 수 없다(Streamlit status 문서). 그래서 자기 폴더(`my-bike-app`)에 파일 5개(`app.py`, `bike_api.py`, `requirements.txt`, `.gitignore`, `.env.example`)를 복사하고, `git init`부터 `git push`까지 거쳐 자기 Public 저장소를 만든 뒤 배포한다. 2026-11-29 임시 폴더에서 이 절차를 재현해 `git add .` 뒤 `.env`가 목록에 없는 것을 확인했다. fork 방식은 강의자료 전체가 복사되고 파일 경로가 길어져 채택하지 않았다
 - 확인하지 못한 것: Community Cloud는 미국 서버에서 앱을 실행한다. 그 서버에서 `openapi.seoul.go.kr:8088`(http, https 미지원)에 접속되는지는 배포해 보지 않아 모른다. 막히면 본문의 "웹에 올리기" 문단을 고친다
 - 채택 이유: 이 장의 합성 예제가 공공자전거 대여여서 주제가 이어지고, 키 없이 sample 키로 수업 중 바로 돌릴 수 있다. 공공데이터포털 기상청 API는 활용 신청 승인과 키 인코딩 문제가 있어 채택하지 않았다
 

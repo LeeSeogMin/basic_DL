@@ -1,9 +1,9 @@
 {
   "source_markdown": "docs/ch13.md",
-  "source_sha256": "d814f253c1eb2aad77da69c4aad8586dc4ee4b7f016c35868b3b89e2b4e05587",
+  "source_sha256": "d2b3cccc18bee75c23ce7dab24a05a66c5c61ddafa0c7318928bbd06b1f1f219",
   "output_pdf": "docs/ch13.pdf",
-  "output_bytes": 1743017,
-  "generated_at": "2026-11-29T22:16:23.503628+09:00",
+  "output_bytes": 1792992,
+  "generated_at": "2026-11-29T22:22:56.346061+09:00",
   "pandoc": "pandoc 3.9.0.2",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 }
