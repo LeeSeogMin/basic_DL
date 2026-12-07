@@ -1,9 +1,9 @@
 {
   "source_markdown": "강의계획서.md",
-  "source_sha256": "2eba6cac77a5016a318a2a993cd87676e7881e91cdfaf2f7abc5d0362594b824",
+  "source_sha256": "f8cac45dac59aa93791cfa5e448d65b17dcf762a7ec2ebb3471247807c9b2868",
   "output_pdf": "강의계획서.pdf",
-  "output_bytes": 591313,
-  "generated_at": "2026-12-07T08:47:21.571367+09:00",
+  "output_bytes": 591272,
+  "generated_at": "2026-12-07T13:22:44.698628+09:00",
   "pandoc": "pandoc 3.9.0.2",
   "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 }
