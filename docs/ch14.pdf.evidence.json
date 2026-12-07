@@ -1,0 +1,9 @@
+{
+  "source_markdown": "docs/ch14.md",
+  "source_sha256": "41d34ce59ff15470a20587b14c4e84b162e5b6dd3e589e5c40c599a06ff7ff59",
+  "output_pdf": "docs/ch14.pdf",
+  "output_bytes": 667868,
+  "generated_at": "2026-12-07T08:47:56.868179+09:00",
+  "pandoc": "pandoc 3.9.0.2",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+}

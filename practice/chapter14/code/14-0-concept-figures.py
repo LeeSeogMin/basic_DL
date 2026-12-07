@@ -3,7 +3,7 @@
 만드는 그림은 세 장이다.
   fig14-1  프로젝트의 뼈대 (문제 -> 데이터 -> 모델 -> 평가 -> 한계)
   fig14-2  좋은 프로젝트와 피해야 할 결과물의 갈림길
-  fig14-3  제출 전 점검 항목 여섯 가지
+  fig14-3  제출 전 점검 항목 여덟 가지
 
 이 그림들은 데이터 분석 결과가 아니라 개념 설명용 도식이다.
 """
@@ -91,7 +91,7 @@ def figure_skeleton(ko: bool, out_path: Path) -> None:
         (L("모델", "Model", ko), GREEN,
          L("기준선보다\n나은가", "Better than\nthe baseline?", ko)),
         (L("평가", "Evaluation", ko), BLUE,
-         L("무엇으로 잴지\n미리 정했는가", "Did you fix the\nmetric in advance?", ko)),
+         L("무엇으로 측정할지\n미리 정했는가", "Did you fix the\nmetric in advance?", ko)),
         (L("한계", "Limits", ko), GRAY,
          L("언제 틀리는지\n말할 수 있는가", "Can you say when\nit fails?", ko)),
     ]
@@ -107,8 +107,8 @@ def figure_skeleton(ko: bool, out_path: Path) -> None:
             arrow(ax, x + width + 0.03, 4.02, x + width + gap - 0.03, 4.02)
 
     ax.text(5.0, 2.15,
-            L("발표도 이 순서로 한다. 다섯 칸 중 비어 있는 칸이 곧 남은 할 일이다.",
-              "Present in this same order. An empty box is the work that remains.", ko),
+            L("README도 이 순서로 쓴다. 다섯 칸 중 비어 있는 칸이 곧 남은 할 일이다.",
+              "Write the README in this order. An empty box is the work that remains.", ko),
             ha="center", fontsize=11, color="#333333")
     ax.text(5.0, 1.50,
             L("크기를 키우는 방향이 아니라, 다섯 칸을 모두 채우는 방향으로 만든다.",
@@ -170,43 +170,47 @@ def figure_good_vs_avoid(ko: bool, out_path: Path) -> None:
 
 
 def figure_submission_check(ko: bool, out_path: Path) -> None:
-    """그림 14-3: 제출 전에 스스로 확인하는 여섯 가지."""
+    """그림 14-3: 학생이 만드는 check.py 가 확인할 여덟 가지."""
     L = _krfont.label
-    fig, ax = plt.subplots(figsize=(9.2, 5.7))
-    blank_axes(ax, xlim=(0, 10), ylim=(0.35, 7.15))
+    fig, ax = plt.subplots(figsize=(9.6, 7.0))
+    blank_axes(ax, xlim=(0, 10), ylim=(0.25, 8.75))
 
     ax.set_title(
-        L("제출 전 점검 여섯 가지 — 실습 14.2가 자동으로 확인한다",
-          "Six checks before you submit - practice 14.2 runs them for you", ko),
+        L("제출 전 점검 여덟 가지 — 직접 만드는 check.py 가 확인할 항목",
+          "Eight checks before you submit - what your own check.py must test", ko),
         fontsize=13.5, pad=12, loc="left",
     )
 
     items = [
-        (L("실행되는 파이썬 파일이 있는가", "Is there a Python file that runs?", ko),
-         L("폴더에 .py 가 있고 문법 오류가 없다", "A .py exists and parses without error", ko), BLUE),
-        (L("결과 파일이 있는가", "Is there an output file?", ko),
-         L("그림·로그, 또는 results 폴더의 파일", "A figure or log, or a file under results/", ko), BLUE),
-        (L("데이터 또는 입력 예시가 있는가", "Is there data or an input example?", ko),
-         L("csv·json·txt, 또는 data 폴더의 파일", "csv/json/txt, or a file under data/", ko), BLUE),
-        (L("코드에 비밀키가 적혀 있지 않은가", "No secret key written in the code?", ko),
-         L("api_key = \"...\" 같은 줄을 찾는다", "Looks for lines like api_key = \"...\"", ko), RED),
-        (L("데이터에 실명·연락처·학번이 없는가", "No real names, phones, IDs in the data?", ko),
-         L("이름·학번 열 이름과 전화번호 형태를 찾는다", "Looks for such column names and phone patterns", ko), RED),
-        (L("사용 방법을 적은 파일이 있는가", "Is there a file explaining how to run it?", ko),
-         L("README 또는 사용법 파일", "A README or usage file", ko), ORANGE),
+        (L("문제 문장과 README", "Problem sentence and README", ko),
+         L("'~을 넣으면 ~을 분류한다' 문장이 있고 빈칸이 없다", "Has an input-output sentence, no blanks left", ko), ORANGE),
+        (L("데이터", "Data", ko),
+         L("data/clean.csv 가 있고 100줄 이상이다", "data/clean.csv exists with 100+ rows", ko), BLUE),
+        (L("코드 문법", "Code syntax", ko),
+         L(".py 파일을 실행하지 않고 문법만 본다", "Parses every .py without running it", ko), BLUE),
+        (L("실행 증거", "Proof of run", ko),
+         L("train_log.txt 가 clean.py·train.py·clean.csv 보다 나중에 만들어졌다", "train_log.txt is newer than code and clean.csv", ko), BLUE),
+        (L("틀린 사례 파일", "Failure cases file", ko),
+         L("results/wrong_examples.csv 가 있다", "results/wrong_examples.csv exists", ko), BLUE),
+        (L("비밀키 노출", "Secret keys", ko),
+         L("코드·문서에 api_key = \"...\" 같은 줄이 없다", "No lines like api_key = \"...\"", ko), RED),
+        (L("개인정보", "Personal data", ko),
+         L("clean.csv 에 이름·학번·연락처 열과 전화번호 형태가 없다", "No name/ID/phone columns or phone patterns in clean.csv", ko), RED),
+        (L("AI 사용 기록", "AI use log", ko),
+         L("AI_LOG.md 에 빈칸 표시가 남아 있지 않다", "No blanks left in AI_LOG.md", ko), ORANGE),
     ]
 
     for i, (title, detail, color) in enumerate(items):
-        y = 5.85 - i * 0.95
-        box(ax, 0.3, y, 0.72, 0.72, str(i + 1), color, 13)
+        y = 7.55 - i * 0.92
+        box(ax, 0.3, y, 0.70, 0.70, str(i + 1), color, 13)
         ax.text(1.25, y + 0.46, title, ha="left", va="center",
                 fontsize=11.5, color="#222222")
         ax.text(1.25, y + 0.15, detail, ha="left", va="center",
                 fontsize=9.8, color=GRAY)
 
-    ax.text(5.0, 0.62,
-            L("네 번째와 다섯 번째는 되돌릴 수 없는 항목이다. 한 번 올라가면 지워도 남는다.",
-              "Items 4 and 5 cannot be undone: once uploaded, deleting does not erase it.", ko),
+    ax.text(5.0, 0.45,
+            L("6번과 7번은 되돌릴 수 없는 항목이다. 한 번 올라가면 지워도 남는다.",
+              "Items 6 and 7 cannot be undone: once uploaded, deleting does not erase it.", ko),
             ha="center", fontsize=10.5, color=RED)
 
     fig.tight_layout()
@@ -227,7 +231,7 @@ def main() -> None:
         ("fig14-2-good-vs-avoid.png", figure_good_vs_avoid,
          "인정되는 프로젝트와 피해야 할 결과물"),
         ("fig14-3-submission-check.png", figure_submission_check,
-         "제출 전 점검 여섯 가지"),
+         "제출 전 점검 여덟 가지"),
     ]
 
     for filename, builder, description in targets:
